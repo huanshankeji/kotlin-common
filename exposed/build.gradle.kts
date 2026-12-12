@@ -5,7 +5,7 @@ plugins {
 }
 
 dependencies {
-    implementation(cpnProject(project, ":core")) // for the `@Untested` annotation
+    api(cpnProject(project, ":core")) // for the `@ExperimentalApi` and `@Untested` annotations
 
     implementation(commonDependencies.exposed.core())
     implementation(commonDependencies.exposed.module("jdbc"))
