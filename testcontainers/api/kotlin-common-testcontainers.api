@@ -3,6 +3,15 @@ public final class com/huanshankeji/testcontainers/JdbcContainersKt {
 	public static final fun LatestMySQLContainer ()Lorg/testcontainers/mysql/MySQLContainer;
 	public static final fun LatestOracleContainer ()Lorg/testcontainers/oracle/OracleContainer;
 	public static final fun LatestPostgreSQLContainer ()Lorg/testcontainers/postgresql/PostgreSQLContainer;
+	public static final fun LatestPostgreSQLContainer (Lcom/huanshankeji/testcontainers/PostgreSQLContainerConfig;)Lorg/testcontainers/postgresql/PostgreSQLContainer;
 	public static final fun hostAndPort (Lorg/testcontainers/containers/ContainerState;)Lcom/huanshankeji/net/HostAndPort;
+}
+
+public final class com/huanshankeji/testcontainers/PostgreSQLContainerConfig {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getDatabaseName ()Ljava/lang/String;
+	public final fun getPassword ()Ljava/lang/String;
+	public final fun getUsername ()Ljava/lang/String;
 }
 
