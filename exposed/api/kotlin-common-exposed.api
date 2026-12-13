@@ -38,6 +38,10 @@ public final class com/huanshankeji/exposed/StatementsKt {
 	public static synthetic fun updateStatementWithWhereOp$default (Lorg/jetbrains/exposed/v1/core/Table;Lorg/jetbrains/exposed/v1/core/Op;Ljava/lang/Integer;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lorg/jetbrains/exposed/v1/core/statements/UpdateStatement;
 }
 
+public final class com/huanshankeji/exposed/v1/core/BooleanExpressionsKt {
+	public static final fun implies (Lorg/jetbrains/exposed/v1/core/Op;Lorg/jetbrains/exposed/v1/core/Op;)Lorg/jetbrains/exposed/v1/core/Op;
+}
+
 public final class com/huanshankeji/exposed/v1/core/LiteralsKt {
 	public static final fun getAsterisk ()Lorg/jetbrains/exposed/v1/core/LiteralOp;
 }

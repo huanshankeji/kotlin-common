@@ -12,6 +12,18 @@ import org.testcontainers.utility.DockerImageName
 fun LatestPostgreSQLContainer(): PostgreSQLContainer =
     PostgreSQLContainer(DockerImageName.parse("postgres:latest"))
 
+class PostgreSQLContainerConfig(
+    val username: String,
+    val password: String,
+    val databaseName: String = username
+)
+
+fun LatestPostgreSQLContainer(config: PostgreSQLContainerConfig): PostgreSQLContainer =
+    LatestPostgreSQLContainer()
+        .withUsername(config.username)
+        .withPassword(config.password)
+        .withDatabaseName(config.databaseName)
+
 // https://testcontainers.com/modules/mysql/
 fun LatestMySQLContainer(): MySQLContainer =
     MySQLContainer(DockerImageName.parse("mysql:latest"))

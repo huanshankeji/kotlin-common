@@ -14,7 +14,9 @@ public final class com/huanshankeji/web/cors/OriginKt {
 public final class com/huanshankeji/web/cors/PatternsKt {
 	public static final field CORS_LOCALHOST_ALL_PORTS_ALLOWED_ORIGIN_PATTERN Ljava/lang/String;
 	public static final fun corsAllowedOriginPattern (ZLjava/lang/String;Ljava/lang/Integer;)Ljava/lang/String;
+	public static final fun corsAllowedOriginPattern (ZLjava/util/List;Ljava/lang/Integer;)Ljava/lang/String;
 	public static synthetic fun corsAllowedOriginPattern$default (ZLjava/lang/String;Ljava/lang/Integer;ILjava/lang/Object;)Ljava/lang/String;
+	public static synthetic fun corsAllowedOriginPattern$default (ZLjava/util/List;Ljava/lang/Integer;ILjava/lang/Object;)Ljava/lang/String;
 }
 
 public final class com/huanshankeji/web/test/ConstantsKt {
