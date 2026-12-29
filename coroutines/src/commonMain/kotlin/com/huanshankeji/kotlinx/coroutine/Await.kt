@@ -17,13 +17,32 @@ suspend fun <T> Collection<Deferred<T>>.awaitAny(): T {
     return select { forEach { it.onAwait { it } } }
 }
 
+/**
+ * Waits for any deferred to complete and returns its value or throws its exception.
+ * If several are already complete, the first in iteration order wins.
+ *
+ * Only pass deferreds the caller owns. On success, failure or caller cancellation,
+ * this function requests cancellation of every unfinished deferred in the initial snapshot
+ * without waiting for cancellation to finish. Use [awaitAny] for shared deferreds.
+ *
+ * For [scoped racing](https://arrow-kt.io/learn/coroutines/racing/), start the work inside
+ * the race. Cancelling a coroutine waiting in [Deferred.await] does not itself cancel the deferred.
+ *
+ * @throws IllegalArgumentException if the collection is empty.
+ */
+@Deprecated(
+    "Start competing operations inside Arrow Fx raceN or the experimental racing DSL with raceOrFail. " +
+            "Use awaitAny for shared deferreds."
+)
 @ExperimentalApi
 suspend fun <T> Collection<Deferred<T>>.awaitAnyAndCancelOthers(): T {
-    require(isNotEmpty())
-    val firstAwaited = select { forEachIndexed { index, deferred -> deferred.onAwait { IndexedValue(index, it) } } }
-    val firstAwaitedIndex = firstAwaited.index
-    forEachIndexed { index, deferred -> if (index != firstAwaitedIndex) deferred.cancel() }
-    return firstAwaited.value
+    // Waiting and cleanup must use the same inputs even if the collection changes while suspended.
+    val deferreds = toList()
+    try {
+        return deferreds.awaitAny()
+    } finally {
+        deferreds.forEach { if (!it.isCompleted) it.cancel() }
+    }
 }
 
 @ExperimentalApi
