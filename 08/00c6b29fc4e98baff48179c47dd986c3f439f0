@@ -1,0 +1,33 @@
+vertx/README.md
+  s_641ae9572c42a1::t_4434532c4778e7 1-74
+vertx/src/main/kotlin/com/huanshankeji/vertx/core/kotlinx/io/VertxBufferWriteStreamRawSink.kt
+  s_641ae9572c42a1::t_a0c63688c58c36 24,46,52
+  s_641ae9572c42a1::t_4da92b674b7ab3 12,23
+  s_641ae9572c42a1::t_5a41e746881419 3,13-22,28,37-40,45,47,51,53
+vertx/src/main/kotlin/com/huanshankeji/vertx/core/okio/VertxBufferWriteStreamSink.kt
+  s_641ae9572c42a1::t_5a41e746881419 3,13-22,28,41-44,49,51,55,57
+  s_641ae9572c42a1::t_4da92b674b7ab3 12,23
+  s_641ae9572c42a1::t_a0c63688c58c36 24,50,56
+vertx/src/main/kotlin/com/huanshankeji/vertx/DeprecationMessages.kt
+  s_641ae9572c42a1::t_c00917d5ff53cb 8-11
+vertx/src/main/kotlin/com/huanshankeji/vertx/core/kotlinx/io/VertxBufferRawSink.kt
+  s_641ae9572c42a1::t_f2dbda530cc35f 10-13,25,29-32
+vertx/src/main/kotlin/com/huanshankeji/vertx/core/okio/VertxBufferSink.kt
+  s_641ae9572c42a1::t_f9742c916c125c 9-12,27,31-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0800c6b29fc4e98baff48179c47dd986c3f439f0",
+  "prompts": {},
+  "sessions": {
+    "s_641ae9572c42a1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c0f5-225b-7243-b8d5-40c090cfddf2",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Yongshun Ye <shreckye@gmail.com>"
+    }
+  }
+}
