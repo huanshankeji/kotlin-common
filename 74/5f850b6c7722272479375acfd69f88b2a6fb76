@@ -1,0 +1,29 @@
+coroutines/src/commonMain/kotlin/com/huanshankeji/kotlinx/coroutine/Await.kt
+  s_28a7286d8a35b8::t_9083f19b5be7a5 34
+  s_28a7286d8a35b8::t_14ab371e76088d 20,32,40-45
+  s_28a7286d8a35b8::t_5e94e320e232f5 23,28,33,35-36
+  s_28a7286d8a35b8::t_d7bbe85a9e4498 21-22,24,26
+  s_28a7286d8a35b8::t_ccecb29e3d5666 25,27,29-31,39
+coroutines/src/commonMain/kotlin/com/huanshankeji/kotlinx/coroutine/CoroutineAutoCloseable.kt
+  s_28a7286d8a35b8::t_14ab371e76088d 5-6,27,33,37-39
+  s_28a7286d8a35b8::t_5e94e320e232f5 8-10,21,34-35
+  s_28a7286d8a35b8::t_d7bbe85a9e4498 13-14,28-29
+  s_28a7286d8a35b8::t_ccecb29e3d5666 15-18,30-32
+  s_28a7286d8a35b8::t_18845d30142c5f 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "745f850b6c7722272479375acfd69f88b2a6fb76",
+  "prompts": {},
+  "sessions": {
+    "s_28a7286d8a35b8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c1c6-130f-7ce1-a047-d3f5d8ab1c52",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Yongshun Ye <shreckye@gmail.com>"
+    }
+  }
+}
