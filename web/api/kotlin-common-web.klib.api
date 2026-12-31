@@ -17,5 +17,6 @@ final const val com.huanshankeji.web/DEFAULT_HTTPS_PORT // com.huanshankeji.web/
 final const val com.huanshankeji.web/DEFAULT_HTTP_PORT // com.huanshankeji.web/DEFAULT_HTTP_PORT|{}DEFAULT_HTTP_PORT[0]
     final fun <get-DEFAULT_HTTP_PORT>(): kotlin/Int // com.huanshankeji.web/DEFAULT_HTTP_PORT.<get-DEFAULT_HTTP_PORT>|<get-DEFAULT_HTTP_PORT>(){}[0]
 
+final fun com.huanshankeji.web.cors/corsAllowedOriginPattern(kotlin/Boolean, kotlin.collections/List<kotlin/String>, kotlin/Int? = ...): kotlin/String // com.huanshankeji.web.cors/corsAllowedOriginPattern|corsAllowedOriginPattern(kotlin.Boolean;kotlin.collections.List<kotlin.String>;kotlin.Int?){}[0]
 final fun com.huanshankeji.web.cors/corsAllowedOriginPattern(kotlin/Boolean, kotlin/String, kotlin/Int? = ...): kotlin/String // com.huanshankeji.web.cors/corsAllowedOriginPattern|corsAllowedOriginPattern(kotlin.Boolean;kotlin.String;kotlin.Int?){}[0]
 final fun com.huanshankeji.web.cors/origin(kotlin/Boolean, kotlin/String, kotlin/Int?): kotlin/String // com.huanshankeji.web.cors/origin|origin(kotlin.Boolean;kotlin.String;kotlin.Int?){}[0]

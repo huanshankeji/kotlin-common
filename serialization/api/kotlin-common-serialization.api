@@ -1,3 +1,15 @@
+public abstract class com/huanshankeji/jvm/serializtion/JavaSerializationProtoBufWrapper : java/io/Serializable {
+	public fun <init> (Ljava/lang/Object;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public abstract fun getFormat ()Lkotlinx/serialization/BinaryFormat;
+	public abstract fun getSerializer ()Lkotlinx/serialization/KSerializer;
+	public final fun getValue ()Ljava/lang/Object;
+	public final fun get_value ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public final fun set_value (Ljava/lang/Object;)V
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class com/huanshankeji/kotlinx/serialization/NothingSerializer : kotlinx/serialization/KSerializer {
 	public static final field INSTANCE Lcom/huanshankeji/kotlinx/serialization/NothingSerializer;
 	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
