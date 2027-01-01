@@ -1,0 +1,19 @@
+vertx/src/main/kotlin/com/huanshankeji/vertx/kotlin/coroutines/ext/web/RoutingContext.kt
+  s_8d81d0392d87b8::t_5c03fd83e5757a 26,34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "73f4d0dd648d41b1e459a1ea0a5c75645c10ddcf",
+  "prompts": {},
+  "sessions": {
+    "s_8d81d0392d87b8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2d296-a684-7970-9b27-352f7060c9b6",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Yongshun Ye <shreckye@gmail.com>"
+    }
+  }
+}
