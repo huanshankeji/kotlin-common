@@ -1,6 +1,5 @@
 package com.huanshankeji.vertx.kotlin.coroutines.ext.web
 
-import com.huanshankeji.vertx.ext.web.checkedRun
 import com.huanshankeji.vertx.kotlin.coroutines.CoroutineVerticleI
 import com.huanshankeji.vertx.kotlin.coroutines.ext.web.CoroutineHandlerLaunchMode.DefaultOnVertxEventLoop
 import io.vertx.ext.web.Route
@@ -19,7 +18,7 @@ interface ExtendedWebCoroutineVerticleI : CoroutineVerticleI {
         coroutineHandler(this@ExtendedWebCoroutineVerticleI, launchMode, requestHandler)
 
     /**
-     * Like [coroutineHandler] and calls [RoutingContext.fail] if a [Throwable] is thrown in [requestHandler].
+     * Like [coroutineHandler], with the failure and cancellation handling of [launchChecked].
      */
     fun Route.checkedCoroutineHandler(
         launchMode: CoroutineHandlerLaunchMode = DefaultOnVertxEventLoop,
@@ -43,7 +42,7 @@ abstract class ExtendedWebCoroutineVerticle : CoroutineVerticle(), ExtendedWebCo
      * which might be slightly faster but can also make the stack trace difficult to debug.
      */
     inline fun Route.checkedCoroutineHandlerInline(crossinline requestHandler: suspend (RoutingContext) -> Unit): Route =
-        coroutineHandlerInline { ctx -> ctx.checkedRun { requestHandler(ctx) } }
+        handler { ctx -> launchChecked(ctx) { requestHandler(ctx) } }
 
     override suspend fun start() {}
     override suspend fun stop() {}

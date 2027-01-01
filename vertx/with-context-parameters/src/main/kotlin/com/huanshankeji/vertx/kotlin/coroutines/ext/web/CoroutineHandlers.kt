@@ -1,6 +1,5 @@
 package com.huanshankeji.vertx.kotlin.coroutines.ext.web
 
-import com.huanshankeji.vertx.ext.web.checkedRun
 import io.vertx.ext.web.Route
 import io.vertx.ext.web.RoutingContext
 import kotlinx.coroutines.CoroutineScope
@@ -15,8 +14,8 @@ fun coroutineHandler(requestHandler: suspend (RoutingContext) -> Unit): Route =
     route.handler { coroutineScope.launch(Dispatchers.Unconfined) { requestHandler(it) } }
 
 /**
- * Like [coroutineHandler] and calls [RoutingContext.fail] if a [Throwable] is thrown in [requestHandler].
+ * Like [coroutineHandler], with the failure and cancellation handling of [launchChecked].
  */
 context(coroutineScope: CoroutineScope, route: Route)
 fun checkedCoroutineHandler(requestHandler: suspend (RoutingContext) -> Unit): Route =
-    coroutineHandler { ctx -> ctx.checkedRun { requestHandler(ctx) } }
+    route.handler { ctx -> coroutineScope.launchChecked(ctx, Dispatchers.Unconfined) { requestHandler(ctx) } }
