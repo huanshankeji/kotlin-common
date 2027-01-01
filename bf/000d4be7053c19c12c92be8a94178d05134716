@@ -1,0 +1,57 @@
+coroutines/src/commonTest/kotlin/com/huanshankeji/kotlinx/coroutine/SuspendRunCatchingTest.kt
+  s_b619419f6b769e::t_6feaec312ec3eb 1-45
+vertx/src/test/kotlin/com/huanshankeji/vertx/kotlin/coroutines/ext/web/RoutingContextTest.kt
+  s_b619419f6b769e::t_86ac383f58da38 4-6,11-12,22,24,35,38-40,42-54,79-85
+  s_b619419f6b769e::t_4453551da033d5 13,25-34,36-37,41
+  s_b619419f6b769e::t_70441731e1ad1d 23
+  s_b619419f6b769e::t_ee869d6fff3fa7 8,10,55-78,86
+vertx/with-context-parameters/src/main/kotlin/com/huanshankeji/vertx/kotlin/coroutines/ext/web/CoroutineHandlers.kt
+  s_b619419f6b769e::t_11e5b8835b6555 17,21
+vertx/src/test/kotlin/com/huanshankeji/vertx/ext/web/RoutingContextBaseTest.kt
+  s_b619419f6b769e::t_86ac383f58da38 6,15,26-31,45-52,56,58,65-67
+  s_b619419f6b769e::t_4453551da033d5 11,14,32-44
+  s_b619419f6b769e::t_6afddc576f3eaa 12,54,57,70
+  s_b619419f6b769e::t_248083be778269 25
+coroutines/src/commonMain/kotlin/com/huanshankeji/kotlinx/coroutine/SuspendRunCatching.kt
+  s_b619419f6b769e::t_f8cdbb8c092421 10-16
+  s_b619419f6b769e::t_6feaec312ec3eb 1-9
+vertx/src/main/kotlin/com/huanshankeji/vertx/kotlin/coroutines/ext/web/CoroutineHandlers.kt
+  s_b619419f6b769e::t_11e5b8835b6555 17,20-21,60-65,72,86,95-97
+vertx/src/main/kotlin/com/huanshankeji/vertx/ext/web/RoutingContext.kt
+  s_b619419f6b769e::t_11e5b8835b6555 4,7,21-22
+  s_b619419f6b769e::t_86b9818516495d 8-16
+vertx/src/test/kotlin/com/huanshankeji/vertx/ext/web/RoutingContextTest.kt
+  s_b619419f6b769e::t_4453551da033d5 20
+  s_b619419f6b769e::t_6afddc576f3eaa 3,6-7,16,18-19,21-24
+  s_b619419f6b769e::t_6f1f88d72e22ba 17,25-26
+vertx/src/main/kotlin/com/huanshankeji/vertx/kotlin/coroutines/ext/web/ExtendedWebCoroutineVerticle.kt
+  s_b619419f6b769e::t_11e5b8835b6555 21,45
+coroutines/api/kotlin-common-coroutines.api
+  s_b619419f6b769e::t_7a5dec14feecc6 17-20
+coroutines/api/kotlin-common-coroutines.klib.api
+  s_b619419f6b769e::t_7a5dec14feecc6 24
+vertx/src/main/kotlin/com/huanshankeji/vertx/kotlin/coroutines/ext/web/RoutingContext.kt
+  s_b619419f6b769e::t_d34d4e1ef06b54 7,26-35
+  s_b619419f6b769e::t_11e5b8835b6555 4,13-15,24-25,36-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bf000d4be7053c19c12c92be8a94178d05134716",
+  "prompts": {},
+  "humans": {
+    "h_6630c9ca8bc8dc": {
+      "author": "Yongshun Ye <shreckye@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_b619419f6b769e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c0f5-31d4-7092-ad01-8437c4ee8415",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Yongshun Ye <shreckye@gmail.com>"
+    }
+  }
+}
