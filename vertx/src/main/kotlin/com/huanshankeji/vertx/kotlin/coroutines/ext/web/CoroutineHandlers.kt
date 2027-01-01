@@ -1,6 +1,5 @@
 package com.huanshankeji.vertx.kotlin.coroutines.ext.web
 
-import com.huanshankeji.vertx.ext.web.checkedRun
 import com.huanshankeji.vertx.kotlin.coroutines.ext.web.CoroutineHandlerLaunchMode.DefaultOnVertxEventLoop
 import com.huanshankeji.vertx.kotlin.coroutines.ext.web.CoroutineHandlerLaunchMode.Unconfined
 import io.vertx.ext.web.Route
@@ -15,11 +14,11 @@ import kotlin.coroutines.EmptyCoroutineContext
 /**
  * This function can be replaced by [coroutineRouter] and [CoroutineRouterSupport.coHandler]
  * which is newly introduced to the official "vertx-lang-kotlin-coroutines" library.
- * However, note that [CoroutineRouterSupport.coHandler] handles exceptions and is equivalent to [Route.checkedCoroutineHandler].
+ * Like [Route.checkedCoroutineHandler], [CoroutineRouterSupport.coHandler] handles exceptions.
  * See the [official docs](https://vertx.io/docs/vertx-lang-kotlin-coroutines/kotlin/#_vert_x_web) for more details.
  *
- * This function is not deprecated yet and can still serve its purpose in some scenarios
- * because the approach above is still a bit ugly for the lack of [context parameters](https://github.com/Kotlin/KEEP/issues/367).
+ * This function remains available while we plan the migration to
+ * [context parameters](https://github.com/Kotlin/KEEP/issues/367).
  */
 fun Route.coroutineHandler(
     coroutineScope: CoroutineScope,
@@ -58,20 +57,19 @@ enum class CoroutineHandlerLaunchMode {
     Unconfined
 }
 
+private val CoroutineHandlerLaunchMode.context: CoroutineContext
+    get() = when (this) {
+        DefaultOnVertxEventLoop -> EmptyCoroutineContext
+        Unconfined -> Dispatchers.Unconfined
+    }
+
 // workaround for context receivers
 fun Route.coroutineHandler(
     coroutineScope: CoroutineScope,
     launchMode: CoroutineHandlerLaunchMode = DefaultOnVertxEventLoop,
     requestHandler: suspend (RoutingContext) -> Unit
 ): Route =
-    coroutineHandler(
-        coroutineScope,
-        when (launchMode) {
-            DefaultOnVertxEventLoop -> EmptyCoroutineContext
-            Unconfined -> Dispatchers.Unconfined
-        },
-        CoroutineStart.UNDISPATCHED, requestHandler
-    )
+    coroutineHandler(coroutineScope, launchMode.context, CoroutineStart.UNDISPATCHED, requestHandler)
 
 @Deprecated(
     "Use the extension version.",
@@ -85,6 +83,7 @@ fun coroutineHandler(
     route.coroutineHandler(coroutineScope, launchMode, requestHandler)
 
 /**
+ * Like [coroutineHandler], with the failure and cancellation handling of [launchChecked].
  * @see coroutineHandler
  */
 // workaround for context receivers
@@ -93,7 +92,9 @@ fun Route.checkedCoroutineHandler(
     launchMode: CoroutineHandlerLaunchMode = DefaultOnVertxEventLoop,
     requestHandler: suspend (RoutingContext) -> Unit
 ): Route =
-    coroutineHandler(coroutineScope, launchMode) { ctx -> ctx.checkedRun { requestHandler(ctx) } }
+    handler { ctx ->
+        coroutineScope.launchChecked(ctx, launchMode.context, CoroutineStart.UNDISPATCHED) { requestHandler(ctx) }
+    }
 
 @Deprecated(
     "Use the extension version.",
