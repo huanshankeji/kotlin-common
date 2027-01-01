@@ -23,7 +23,7 @@ inline fun CoroutineScope.launchChecked(
     launch(context, start) {
         try {
             block()
-        } catch (e: CancellationException) {
+        } catch (t: Throwable) {
             /*
              * Propagate cancellation of this handler. If only an awaited operation was cancelled
              * or timed out, the handler still owes the client a response. Rethrowing here would
@@ -31,9 +31,7 @@ inline fun CoroutineScope.launchChecked(
              * https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/launch.html
              * https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/await.html
              */
-            ensureActive()
-            ctx.fail(e)
-        } catch (t: Throwable) {
+            if (t is CancellationException) ensureActive()
             ctx.fail(t)
         }
     }
